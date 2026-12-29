@@ -24,9 +24,8 @@ class CsvExporter extends ReportExporter
             throw new RuntimeException("Unable to create CSV line.");
         }
 
-        fputcsv($stream, $values);
-
-        rewind($stream);
+        fputcsv($stream, $values, ',', '"', '');        rewind($stream);
+        
         $line = stream_get_contents($stream);
 
         fclose($stream);
